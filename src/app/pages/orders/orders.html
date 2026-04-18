@@ -1,0 +1,35 @@
+<div class="top-bar">
+  <button routerLink="/">🏠 Back to Home</button>
+</div>
+<h2>Orders List</h2>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>ID</th>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Date</th>
+    <th>Status</th>
+  </tr>
+
+  <tr *ngFor="let order of orders">
+    <td>{{ order.id }}</td>
+    <td>{{ order.name }}</td>
+
+    <!-- Built-in Pipes -->
+    <td>{{ order.price | currency:'INR' }}</td>
+    <td>{{ order.date | date:'medium' }}</td>
+
+    <!-- Custom Pipe -->
+    <td>
+  <span 
+    [ngClass]="{
+      'pending': order.status == 1,
+      'shipped': order.status == 2,
+      'delivered': order.status == 3
+    }">
+    {{ order.status | orderStatus }}
+  </span>
+</td>
+  </tr>
+</table>

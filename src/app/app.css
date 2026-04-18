@@ -1,0 +1,34 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f7fb;
+}
+
+.title {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+.navbar a {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #3498db;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  background: #2980b9;
+}
+
+.active {
+  background: #2ecc71 !important;
+}
